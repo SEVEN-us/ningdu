@@ -6,9 +6,25 @@
     <meta name="theme-color" content="#203849">
     <link rel="icon" type="image/svg+xml" href="./campus.svg">
     <title>宁都中学 · 校园与县城漫游</title>
-    <script type="module" crossorigin src="./assets/index-Ch2XIO_S.js"></script>
+    <script>(function watchBoot(){
+  function showRetry(){
+    const banner=document.getElementById('loading')
+    if(!banner||banner.classList.contains('loaded'))return
+    banner.classList.add('failed')
+    banner.querySelector('small').textContent='网络中断，未能载入漫游'
+    const reload=banner.querySelector('button')
+    reload.hidden=false
+    reload.onclick=()=>location.reload()
+  }
+  window.addEventListener('error',event=>{
+    if(event.target?.tagName!=='SCRIPT'||event.target.type!=='module')return
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',showRetry,{once:true})
+    else showRetry()
+  },true)
+})()</script>
+    <script type="module" crossorigin src="./assets/index-DJvpCmpa.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-t9rwhR5h.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DhWOyC8j.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-BLz_9Xhs.css">
   <meta name="description" content="宁都中学与县城三维漫游。沿梅江骑行，走进竹笮街、宁都站和九塘村。含估建场景，非官方地图。">
 <noscript><style>#loading{display:none}</style></noscript>
 <style>
