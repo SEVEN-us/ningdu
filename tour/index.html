@@ -32,6 +32,8 @@ figure{margin:0;position:relative;overflow:hidden;border-radius:14px;background:
 #play:focus-visible{outline-offset:-5px}
 #play svg{width:clamp(61px,6vw,98px);height:auto;color:#fff;background:#133e46c9;border:2px solid #ffffffe0;border-radius:50%;padding:2%;transition:background .15s ease}
 #play:hover svg{background:var(--teal)}
+#play[aria-busy=true] svg{display:none}
+#play[aria-busy=true]::after{content:"正在载入短片…";background:#12394aeb;color:white;border-radius:22px;padding:10px 20px;font-size:15px}
 #fallback{margin:12px 0;color:var(--weak);font-size:14px}
 #fallback a{text-decoration:underline}
 .description{display:grid;grid-template-columns:1fr max-content;gap:12px 25px;align-items:center;padding:21px 3px 6px}
@@ -96,18 +98,20 @@ small a{text-decoration:underline;text-underline-offset:3px}
     <path d="M3 43q9 6 18 0t18 0 18 0 16 0M3 51q9 6 18 0t18 0 18 0 16 0" stroke="#16777a" stroke-width="3.2"/>
   </svg>
   <h1>宁都南行</h1><p class="route">从宁都中学到竹笮街</p>
-  <a class="back" href="../">进入三维漫游</a>
+  <a class="back" href="tour.mp4" download>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>保存短片
+  </a>
 </header>
 <main>
-<section aria-label="街景与当前地点">
+<section aria-label="影片与当前地点">
   <figure id="player">
-    <video hidden id="movie"></video>
+    <video controls playsinline muted id="movie" src="tour.mp4" poster="镜头/main.webp" preload="metadata" aria-label="宁都南行三维漫游，无声短片"></video>
     <img id="still" src="镜头/main.webp" alt="宁都中学礼壁楼">
-    <button type="button" id="play" hidden aria-label="播放短片">
+    <button type="button" id="play" aria-label="播放短片">
       <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M12 6l22 14-22 14z"/></svg>
     </button>
   </figure>
-  <p id="fallback" hidden>从地图或镜头列表选择地点。点「从这里漫游」可进入三维场景。</p>
+  <p id="fallback" hidden>当前浏览器无法播放短片。可继续选看静帧，或<a href="tour.mp4">用本地播放器打开</a>。</p>
   <div class="description">
     <h2 id="spot">宁都中学礼壁楼</h2>
     <div class="tools">
@@ -121,7 +125,7 @@ small a{text-decoration:underline;text-underline-offset:3px}
   </div>
 </section>
 <aside class="index" aria-label="选看短片">
-  <nav><button id="byMap" aria-pressed="true" aria-controls="browse">地图选点</button><button id="byList" aria-pressed="false" aria-controls="chooser">镜头列表</button><span id="counter"></span></nav>
+  <nav><button id="byMap" aria-pressed="true" aria-controls="browse">地图选段</button><button id="byList" aria-pressed="false" aria-controls="chooser">镜头列表</button><span id="counter"></span></nav>
   <section id="browse" aria-label="按区域选段">
     <div id="map"></div>
     <div class="key"><span><i></i>外环骑行线</span><span>可点地名选段</span></div>
@@ -146,7 +150,7 @@ const {stops,circuit,water,roads,fps,total}=JSON.parse(node('catalog').textConte
 const tabs=[node('byMap'),node('byList')]
 const movie=node('movie'),still=node('still'),play=node('play'),rows=node('rows')
 const list=[],zones=[]
-let current=-1,unavailable=true
+let current=-1,unavailable=false
 const n2=n=>String(n).padStart(2,'0')
 const duration=f=>n2(Math.floor(f/fps/60))+':'+n2(Math.floor(f/fps)%60)
 const address=id=>'../#'+id
@@ -196,6 +200,29 @@ function recover(){
 function timeOf(i){
   return i===0?.45:(stops[i].frame+.025)/fps
 }
+const isWeb=/^https?:$/.test(location.protocol)
+function canSeek(){
+  if(!isWeb)return true
+  const ranges=movie.seekable
+  return ranges.length>0&&ranges.start(0)<.1&&ranges.end(0)>=total/fps-.1
+}
+// Some servers and proxies ignore byte ranges. Chromium then reports no
+// seekable time at all, and setting currentTime silently restarts the film.
+// Load only on a Play gesture. Leave the local file and ranged streams alone.
+async function bufferFilm(){
+  const result=await fetch(movie.src)
+  if(!result.ok)throw Error('影片读取失败')
+  const bytes=await result.blob()
+  const src=URL.createObjectURL(bytes.type==='video/mp4'?bytes:bytes.slice(0,bytes.size,'video/mp4'))
+  await new Promise((resolve,reject)=>{
+    const loaded=()=>{movie.removeEventListener('error',failed);resolve()}
+    const failed=()=>{movie.removeEventListener('loadedmetadata',loaded);reject(Error('影片无法解码'))}
+    movie.addEventListener('loadedmetadata',loaded,{once:true})
+    movie.addEventListener('error',failed,{once:true})
+    movie.src=src
+    movie.load()
+  })
+}
 function jump(i){
   if(i<0||i>=stops.length)return
   const paused=movie.paused||unavailable
@@ -207,7 +234,7 @@ function jump(i){
     still.hidden=false
     play.hidden=unavailable
   }
-  if(!unavailable&&movie.readyState>=1)movie.currentTime=timeOf(i)
+  if(!unavailable&&movie.readyState>=1&&canSeek())movie.currentTime=timeOf(i)
   try{history.replaceState(null,'','#'+s.id)}catch{}
 }
 node('previous').onclick=()=>jump(current-1)
@@ -216,12 +243,22 @@ node('enter').addEventListener('click',()=>movie.pause())
 movie.addEventListener('error',recover)
 movie.addEventListener('loadedmetadata',()=>{
   if(Math.abs(total/fps-movie.duration)>.16)recover()
-  else if(current>0)movie.currentTime=timeOf(current)
+  else if(current>0&&canSeek())movie.currentTime=timeOf(current)
 })
 play.onclick=async()=>{
-  if(unavailable)return
-  if(movie.readyState>=1)movie.currentTime=timeOf(current)
-  try{await movie.play()}catch{recover()}
+  if(unavailable||play.disabled)return
+  play.disabled=true
+  play.setAttribute('aria-busy','true')
+  try{
+    if(!canSeek())await bufferFilm()
+    if(unavailable||!canSeek())throw Error('影片无法定位')
+    if(movie.readyState>=1)movie.currentTime=timeOf(current)
+    await movie.play()
+  }catch{recover()}
+  finally{
+    play.disabled=false
+    play.removeAttribute('aria-busy')
+  }
 }
 movie.addEventListener('playing',()=>{play.hidden=still.hidden=true})
 movie.addEventListener('timeupdate',()=>{
@@ -323,7 +360,7 @@ const fromHash=()=>Math.max(0,stops.findIndex(s=>s.id===location.hash.slice(1)))
 window.addEventListener('hashchange',()=>jump(fromHash()))
 highlight(fromHash())
 if(current>0)jump(current)
-if(unavailable||movie.error||!movie.canPlayType('video/mp4; codecs="avc1.640028"'))recover()
+if(movie.error||!movie.canPlayType('video/mp4; codecs="avc1.640028"'))recover()
 </script>
 </body>
 </html>
