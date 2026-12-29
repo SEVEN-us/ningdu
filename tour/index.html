@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<link rel="icon" href="../campus.svg">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>网上宁都 · 宁都南行</title>
@@ -86,8 +85,61 @@ small a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:1130px){.description{grid-template-columns:1fr;gap:13px}.tools{grid-row:3}.launch{margin-left:auto}#map{min-height:390px}}
 @media(max-width:880px){.wrap{max-width:766px}main{display:block}.index{height:640px;margin-top:20px}.description{grid-template-columns:1fr auto;gap:11px 16px}.tools{grid-row:1;grid-column:2}.launch{margin-left:4px}#notes{grid-column:1/-1}#map{min-height:0}header{min-height:80px}.route{display:none}}
 @media(max-width:632px){.wrap{width:calc(100% - 30px)}header{min-height:73px;gap:10px}h1{font-size:27px}.logo{width:46px}.back{font-size:14px;gap:4px}.back svg{width:18px}figure,.index{border-radius:10px}.description{display:grid;grid-template-columns:1fr;gap:11px;padding-top:17px}.tools{grid-row:3;grid-column:1}.launch{margin-left:auto;padding:11px 17px}.skip{width:46px;height:46px}.index{height:min(615px,152vw);margin-top:16px}#notes{font-size:15px;line-height:1.6}.evidence{gap:6px 15px}.row{grid-template-columns:76px auto 42px;gap:10px}footer{font-size:13px}.key{font-size:12px;padding:9px 12px}#play svg{padding:4%}}
+.show-guide,.show-stage{display:none}
+.show-stage{font-size:15px;color:var(--teal);font-weight:650;padding:10px 0}
+.show-stage:hover{text-decoration:underline;text-underline-offset:5px}
+.wrap:has(#night:target){display:grid;grid-template-columns:minmax(0,1fr)}
+.wrap:has(#night:target) :is(.night-link,.route,.back){display:none}
+.wrap:has(#night:target) :is(.show-guide,.show-stage){display:block}
+#night:target{grid-row:2;margin-top:0;margin-bottom:22px;scroll-margin:110px}
+#guide{scroll-margin:110px}
+.night-link,.show-guide{margin-left:auto;font-weight:650;font-size:15px;color:#994423;padding:10px 0}
+.night-link:hover,.show-guide:hover{text-decoration:underline;text-underline-offset:5px}
+.night-link+.back{margin-left:7px}
+#night{display:grid;grid-template-columns:1.82fr 1fr;gap:clamp(28px,4vw,66px);align-items:center;background:#112e35;color:#fff2db;margin-top:26px;border-radius:14px;overflow:hidden;scroll-margin:24px}
+#lantern-film,#lamp-still{display:block;width:100%;min-width:0;height:auto;aspect-ratio:16/9;background:#160e0c}
+#night-cuts{display:flex;margin-top:13px;gap:clamp(11px,1.7vw,25px);align-items:center}
+#night-cuts button{border-bottom:2px solid transparent;font-size:15px;line-height:1.4;min-width:40px;min-height:42px;color:#ccdfdc}
+#night-cuts button:hover{color:white}
+#night-cuts button[aria-pressed=true]{color:#ffd589;border-bottom-color:currentColor;font-weight:700}
+.night-info #night-warning{font-size:14px;line-height:1.6;color:#ffd589;margin-top:9px}
+#night-warning:not([hidden])~.night-actions a[download]{display:none}
+@media(min-width:881px) and (max-width:1160px){
+  #night{align-items:start}
+  #night-cuts{margin-top:8px}
+  #night-title{font-size:30px;margin-bottom:6px}
+  #night .night-info{padding-block:14px}
+  #night .night-info>p{line-height:1.6}
+  #night .night-actions{margin:11px 0 8px}
+}
+#lantern-film:focus-visible{outline-offset:-4px}
+.night-info{padding:26px 24px 26px 0}
+.night-info>p{max-width:24em;font-size:16px;line-height:1.85;color:#e6ede6}
+.night-info .night-place{font-size:14px;letter-spacing:.16em;color:#ffcd7e}
+#night-title{font:850 clamp(31px,3vw,54px)/1.4 var(--serif);letter-spacing:.1em;margin:6px 0 13px}
+.night-info .night-meta{font-size:13px;color:#b6ccc9}
+.night-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;margin:22px 0 14px}
+.night-actions a{font-size:15px;line-height:24px;padding:10px 0}
+.night-actions a:first-child{border-radius:8px;background:#ffd589;color:#432915;font-weight:700;padding-inline:18px}
+.night-actions span{margin-left:6px}
+.night-actions a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1040px){#night{grid-template-columns:1.46fr 1fr;gap:23px}.night-info{padding-block:20px}.night-info>p{font-size:15px}.night-actions{margin:14px 0 12px}}
+@media(max-width:880px){#night{display:block}.night-info{padding:21px 24px 24px}.night-info>p{max-width:none}.night-info .night-meta{font-size:13px}}
+@media(max-width:550px){.night-link,.show-guide,.show-stage{font-size:14px}.night-link+.back{margin-left:4px;padding-inline:0}.night-info{padding:18px 20px 21px}#night{margin-top:20px;border-radius:10px}#night-title{margin:3px 0 7px}}
+@media(max-width:420px){header:has(.night-link) .logo{display:none}header:has(.night-link){gap:6px}}
+@media(max-width:352px){header:has(.night-link) h1{font-size:23px}.night-link+.back svg{display:none}.night-link+.back,.night-link,.show-guide,.show-stage{font-size:13px}.night-actions{gap:5px 16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
  .portable{flex:0 0 100%;display:flex;align-items:center;flex-wrap:wrap;gap:9px 15px}.portable a{background:#e2f0ea;border:1px solid #b5d4c8;padding:9px 15px;font-size:14px;border-radius:9px;color:#08655f;font-weight:600}.portable span{font-size:14px}</style>
+<link rel="icon" href="../campus.svg">
+<meta property="og:title" content="网上宁都 · 街景图册">
+<meta property="og:description" content="从梅江到竹笮街，沿途 27 处街景，点地图就能看。">
+<meta property="og:site_name" content="网上宁都">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://seven-us.github.io/ningdu/ningdu-gate.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="网上宁都，从州城石牌坊望向老表大舞台">
 </head>
 <body>
 <div class="wrap">
@@ -98,14 +150,17 @@ small a{text-decoration:underline;text-underline-offset:3px}
     <path d="M3 43q9 6 18 0t18 0 18 0 16 0M3 51q9 6 18 0t18 0 18 0 16 0" stroke="#16777a" stroke-width="3.2"/>
   </svg>
   <h1>网上宁都</h1><p class="route">宁都南行 · 从翠微校区到竹笮街</p>
+  <a class="show-guide" href="#guide">地图选片</a>
+  <a class="show-stage" href="../#pavilion">去看戏台</a>
+  <a class="night-link" href="#night">灯舞夜场</a>
   <a class="back" href="tour.mp4" download>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>保存短片
   </a>
 </header>
-<main>
+<main id="guide">
 <section aria-label="影片与当前地点">
   <figure id="player">
-    <video controls playsinline muted id="movie" src="tour.mp4" poster="镜头/main.webp" preload="metadata" aria-label="宁都南行三维漫游，无声短片"></video>
+    <video controls playsinline muted id="movie" src="tour.mp4" poster="镜头/main.webp" preload="none" aria-label="宁都南行三维漫游，无声短片"></video>
     <img id="still" src="镜头/main.webp" alt="宁都中学礼壁楼">
     <button type="button" id="play" aria-label="播放短片">
       <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M12 6l22 14-22 14z"/></svg>
@@ -136,6 +191,27 @@ small a{text-decoration:underline;text-underline-offset:3px}
   </section>
 </aside>
 </main>
+<section id="night" aria-labelledby="night-title">
+  <video controls playsinline muted loop preload="none" id="lantern-film" width="1280" height="720" src="lanterns.mp4" poster="lanterns.webp" aria-label="五人举灯，金鲤摆尾。12 秒无声灯舞，游戏演绎"></video>
+  <img id="lamp-still" width="1280" height="720" alt="" hidden>
+  <div class="night-info">
+    <p class="night-place">州城 · 老表大舞台</p>
+    <h2 id="night-title">固村鲤鱼灯</h2>
+    <p>五盏彩鲤一齐亮起，看中间的金鲤摆尾。进入三维漫游后，拖动画面就能跟着舞灯。</p>
+    <div id="night-cuts" role="group" aria-label="灯舞短片与剧照" hidden>
+      <button type="button" aria-controls="lantern-film" aria-pressed="true">短片</button>
+      <button type="button" aria-controls="lamp-still" aria-pressed="false" data-still="lanterns.webp" data-caption="老表大舞台上，五盏鲤鱼灯一字排开">全景</button>
+      <button type="button" aria-controls="lamp-still" aria-pressed="false" data-still="swing.webp" data-caption="红衣舞者举起竹竿，中间的金鲤侧身摆尾">摆尾</button>
+      <button type="button" aria-controls="lamp-still" aria-pressed="false" data-still="scales.webp" data-caption="金鲤鱼鳞、竹篾灯骨和扇形尾鳍特写">彩鳞</button>
+    </div>
+    <p id="night-warning" role="status" hidden>短片暂时播不了，可以切换剧照。</p>
+    <div class="night-actions">
+      <a href="../#play=carp">一起舞灯 <span aria-hidden="true">↗</span></a>
+      <a download href="lanterns.mp4">保存这段灯舞</a>
+    </div>
+    <p class="night-meta">游戏演绎　·　12 秒　·　无声循环</p>
+  </div>
+</section>
 <footer><div class="portable"><a href="../ningdu-offline.zip" download>下载离线漫游</a><span>用电脑解压，双击包内的网页即可离线游玩。</span></div>
   <div class="evidence"><span>地图与影像核对</span><a href="evidence/竹笮街定位图.svg">竹笮街</a><a href="evidence/九塘村地表核对.svg">九塘村</a><a href="evidence/思源运动场核对.svg">思源运动场</a></div>
   <small>建筑及商铺含估建。路网 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></small>
@@ -225,8 +301,15 @@ async function bufferFilm(){
 }
 function jump(i){
   if(i<0||i>=stops.length)return
-  const paused=movie.paused||unavailable
   const s=stops[i]
+  dance?.pause()
+  // replaceState leaves CSS :target pointing at the performance. Let the
+  // hashchange handler select this chapter after leaving the night layout.
+  if(location.hash==='#night'&&dance){
+    location.replace('#'+s.id)
+    return
+  }
+  const paused=movie.paused||unavailable
   highlight(i)
   if(paused){
     still.alt=s.name
@@ -357,7 +440,49 @@ const pin=svg('g',{id:'where','pointer-events':'none'},chart)
 svg('circle',{r:14,fill:'#ffce54','fill-opacity':.32},pin)
 svg('circle',{r:7,fill:'#ffce54',stroke:'#12394a','stroke-width':2.2},pin)
 const fromHash=()=>Math.max(0,stops.findIndex(s=>s.id===location.hash.slice(1)))
-window.addEventListener('hashchange',()=>jump(fromHash()))
+const dance=node('lantern-film')
+// On a direct stage visit leave both films idle until Play. The chapter
+// chooser needs duration and seek ranges on ordinary and saved visits.
+if(location.hash!=='#night'&&movie.hasAttribute('src'))movie.preload='metadata'
+if(dance){
+  const prints=node('night-cuts'),buttons=Array.from(prints.querySelectorAll('button'))
+  const picture=node('lamp-still'),warning=node('night-warning')
+  function display(button){
+    const {still,caption}=button.dataset
+    for(const b of buttons)b.setAttribute('aria-pressed',String(b===button))
+    if(still){
+      dance.pause()
+      picture.alt=caption
+      picture.src=still
+    }
+    dance.hidden=!!still
+    picture.hidden=!still
+  }
+  function usePhotos(){
+    warning.hidden=false
+    if(!dance.hidden)display(buttons[1])
+  }
+  prints.hidden=false
+  for(const b of buttons)b.addEventListener('click',()=>{
+    display(b)
+    if(b.dataset.still)return
+    if(dance.error)dance.load()
+    dance.play().catch(error=>{
+      if(error.name==='NotSupportedError')usePhotos()
+    })
+  })
+  dance.addEventListener('error',usePhotos)
+  if(dance.error)usePhotos()
+  dance.addEventListener('play',()=>movie.pause())
+  dance.addEventListener('playing',()=>{warning.hidden=true})
+  movie.addEventListener('play',()=>dance.pause())
+  node('night').querySelector('a').addEventListener('click',()=>dance.pause())
+}
+window.addEventListener('hashchange',()=>{
+  if(location.hash==='#night'&&dance){movie.pause();return}
+  dance?.pause()
+  if(location.hash!=='#guide')jump(fromHash())
+})
 highlight(fromHash())
 if(current>0)jump(current)
 if(movie.error||!movie.canPlayType('video/mp4; codecs="avc1.640028"'))recover()

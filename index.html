@@ -24,19 +24,23 @@
     else showRetry()
   },true)
 })()</script>
-    <script type="module" crossorigin src="./assets/index-CZWtNe9W.js"></script>
+    <script type="module" crossorigin src="./assets/index-CDCwjw0p.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-xht-7__g.js">
     <link rel="modulepreload" crossorigin href="./assets/region-Bb83Z8rX.js">
     <link rel="modulepreload" crossorigin href="./assets/region-jfvqMXnx.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-C4mpoljF.js">
     <link rel="modulepreload" crossorigin href="./assets/region-CysVRdcB.js">
-    <link rel="modulepreload" crossorigin href="./assets/shared-1O8C5c_g.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DEuoi0dC.css">
-    <link id="renderer-source" rel="modulepreload" href="./assets/worker-BX-vEOF_.js">
+    <link rel="modulepreload" crossorigin href="./assets/shared-CGKoqMf_.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-BkCDcT3P.css">
+    <link id="renderer-source" rel="modulepreload" href="./assets/worker-CuFIsFSF.js">
   <meta property="og:title" content="网上宁都">
 <meta property="og:site_name" content="网上宁都">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://seven-us.github.io/ningdu/ningdu-gate.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="网上宁都，从州城石牌坊望向老表大舞台">
 <meta property="og:description" content="一起逛州城、骑车过梅江、坐火车到宁都站。打开就能玩的宁都三维漫游。">
-<meta property="og:image" content="https://seven-us.github.io/ningdu/view.webp">
 <noscript><style>#loading{display:none}</style></noscript>
 <style>
 #album{position:fixed;z-index:5;right:max(19px,env(safe-area-inset-right),3vw);top:max(17px,env(safe-area-inset-top),3.6vh);border:1px solid #ffffff75;padding:11px 18px;border-radius:30px;background:#102e38e0;color:white;font:600 15px/1.3 system-ui,sans-serif;white-space:nowrap;text-decoration:none;box-shadow:0 2px 8px #13211730}
@@ -61,6 +65,19 @@
         </div>
       </div>
     <a id="album" href="./tour/">浏览轻量图册</a>
+    <script id="album-entry">(function pointToAlbum(chapters,night){
+  const a=document.getElementById('album')
+  function update(){
+    const hash=location.hash.slice(1)
+    const show=night&&(hash==='pavilion'||hash==='play=carp'||/^lamp=\d{1,5},-?\d{1,4},\d{1,4},[01]$/.test(hash))
+    const key=hash==='ring'?'lingyun-ring':/^railtrip(?:=|$)/.test(hash)?'train':hash.replace(/^play=/,'')
+    const chapter=chapters.find(([place])=>place===key)
+    a.href='./tour/'+(show?'#night':chapter?'#'+chapter[1]:'')
+    a.textContent=show?'看灯舞短片':chapter?'图册看这一站':'浏览轻量图册'
+  }
+  update()
+  window.addEventListener('hashchange',update)
+})([["main","main"],["lingyun-ring","loop"],["north-crossing","north-crossing"],["fuel","fuel"],["fuel-bay","fuel-bay"],["print-shop","print-shop"],["sanguandian","sanguandian"],["mixue-pengtai","mixue-pengtai"],["bosheng","bosheng"],["mixue-food","mixue-food"],["food-counter","food-counter"],["food-cosmetics","food-cosmetics"],["wenxiang","wenxiang"],["jiutang","jiutang"],["jiutang-lane","jiutang-lane"],["jiutang-yard","jiutang-yard"],["station","station"],["waiting","waiting"],["train","train"],["siyuan","siyuan"],["siyuan-field","siyuan-field"],["zhuze-row","zhuze-row"],["zhuze","zhuze"],["zhuze-shop","zhuze-shop"],["zhuze-west","zhuze-west"],["zhuze-fruit","zhuze-fruit"],["south-crossing","south-crossing"]],true)</script>
     </main>
   </body>
 </html>
